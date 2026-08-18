@@ -1,0 +1,22 @@
+{% extends "Base.html" %}
+
+{% block content %}
+<div class="header">
+    <div class="title">今日运势排行</div>
+    <div class="subtitle">DAILY FORTUNE RANK</div>
+</div>
+<div class="title-bar"></div>
+{% if rank %}
+<div class="rank-list">
+    {% for record in rank %}
+    <div class="rank-item">
+        <div class="rank-index">{{ record.index }}</div>
+        <div class="rank-name">{{ record.name }}</div>
+        <div class="rank-point">{{ record.point }}</div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+<div class="rank-empty">今天还没有人查看过运势哦~</div>
+{% endif %}
+{% endblock %}
