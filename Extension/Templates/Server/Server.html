@@ -9,12 +9,37 @@
 {% if servers %}
 {% for srv in servers %}
 <div class="server-card">
-    <div class="server-status-dot"></div>
     <div class="server-info">
-        <div class="server-name-text">{{ srv.name }}</div>
-        <div class="server-index">编号 {{ srv.index }}</div>
+        <div class="server-name-row">
+            <span class="server-name-text">{{ srv.name }}</span>
+            <div class="{{ 'status-dot-online' if srv.online else 'status-dot-offline' }}"></div>
+            <span class="server-index">编号 {{ srv.index }}</span>
+        </div>
+        {% if srv.online %}
+        <div class="server-usage">
+            <div class="usage-item">
+                <div class="usage-label">
+                    <span>CPU 占用</span>
+                    <span class="usage-value">{{ '%.1f'|format(srv.cpu_load) }}%</span>
+                </div>
+                <div class="usage-bar">
+                    <div class="fill-{{ srv.index }}-cpu"></div>
+                </div>
+            </div>
+            <div class="usage-item">
+                <div class="usage-label">
+                    <span>内存占用</span>
+                    <span class="usage-value">{{ '%.1f'|format(srv.memory_percent) }}%（{{ '%.0f'|format(srv.jvm_memory_used) }}/{{ '%.0f'|format(srv.jvm_memory_max) }}MB）</span>
+                </div>
+                <div class="usage-bar">
+                    <div class="fill-{{ srv.index }}-memory"></div>
+                </div>
+            </div>
+        </div>
+        {% else %}
+        <div class="server-offline-text">状态查询失败，服务器可能已离线</div>
+        {% endif %}
     </div>
-    <div class="server-online">在线</div>
 </div>
 {% endfor %}
 {% else %}

@@ -10,7 +10,7 @@ description = "默认内置指令的图片模板与资源包。"
 types = ["template", "resources"]
 
 [compatibility]
-unibot = "*"
+unibot = ">= 1.0.3"
 
 [dependencies]
 extensions = []

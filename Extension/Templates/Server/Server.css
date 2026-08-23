@@ -2,6 +2,7 @@
 .server-card {
     display: flex;
     align-items: center;
+    gap: 14px;
     margin-top: 16px;
     padding: 16px 18px;
     border-radius: 5px;
@@ -9,16 +10,28 @@
     border: 2px solid rgba(255, 255, 255, 0.1);
 }
 
-.server-status-dot {
+.status-dot-online {
     width: 10px;
     height: 10px;
     border-radius: 5px;
-    margin-right: 14px;
     background-image: linear-gradient(135deg, #a5d96a 0%, #5f9e3f 100%);
+}
+
+.status-dot-offline {
+    width: 10px;
+    height: 10px;
+    border-radius: 5px;
+    background-image: linear-gradient(135deg, #f07864 0%, #b43c2d 100%);
 }
 
 .server-info {
     flex-grow: 1;
+}
+
+.server-name-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
 }
 
 .server-name-text {
@@ -27,18 +40,61 @@
 }
 
 .server-index {
-    margin-top: 4px;
     font-size: 12px;
     color: rgba(255, 255, 255, 0.5);
 }
 
-.server-online {
-    font-size: 13px;
+/* ===== 占用信息 ===== */
+.server-usage {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-top: 12px;
+}
+
+.usage-label {
+    display: flex;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 5px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.6);
+}
+
+.usage-value {
     color: #a5d96a;
-    padding: 3px 10px;
+}
+
+.usage-bar {
+    height: 8px;
     border-radius: 4px;
-    background-color: rgba(139, 195, 74, 0.15);
-    border: 1px solid rgba(139, 195, 74, 0.4);
+    background-color: rgba(255, 255, 255, 0.08);
+}
+
+/* 进度条宽度由 Jinja 按各服务器实时占用生成静态规则（html2pic 不支持内联样式） */
+{% for srv in servers %}
+{% set cpu_load = [srv.cpu_load, 100]|min %}
+{% set memory_percent = [srv.memory_percent, 100]|min %}
+.fill-{{ srv.index }}-cpu {
+    width: {{ cpu_load }}%;
+    height: 100%;
+    border-radius: 4px;
+    background-image: linear-gradient(90deg, {{ '#f0b050 0%, #e06428 100%' if cpu_load >= 80 else '#a5d96a 0%, #5f9e3f 100%' }});
+}
+
+.fill-{{ srv.index }}-memory {
+    width: {{ memory_percent }}%;
+    height: 100%;
+    border-radius: 4px;
+    background-image: linear-gradient(90deg, {{ '#f0b050 0%, #e06428 100%' if memory_percent >= 80 else '#a5d96a 0%, #5f9e3f 100%' }});
+}
+{% endfor %}
+
+/* ===== 离线提示 ===== */
+.server-offline-text {
+    margin-top: 10px;
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.45);
 }
 
 /* ===== 空状态 ===== */
