@@ -19,10 +19,26 @@
 }
 
 .help-cmd-sub {
-    margin-top: 6px;
-    margin-left: 16px;
-    font-size: 13px;
-    color: rgba(255, 255, 255, 0.55);
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-top: 8px;
+    padding: 6px 10px;
+    border-radius: 4px;
+    background-color: rgba(0, 0, 0, 0.25);
+}
+
+/* 子命令层级缩进（html2pic 不支持内联样式，用静态类表达深度） */
+.help-depth-1 {
+    margin-left: 18px;
+}
+
+.help-depth-2 {
+    margin-left: 36px;
+}
+
+.help-depth-3 {
+    margin-left: 54px;
 }
 
 .help-note {
@@ -45,6 +61,21 @@
     color: #ffffff;
 }
 
+.detail-name-row {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.detail-alias {
+    font-size: 12px;
+    color: #c9e8ac;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background-color: rgba(139, 195, 74, 0.12);
+    border: 1px solid rgba(139, 195, 74, 0.35);
+}
+
 .help-detail-usage {
     margin-top: 10px;
     font-size: 14px;
@@ -57,8 +88,9 @@
     color: rgba(255, 255, 255, 0.7);
 }
 
-.help-args-title {
-    margin-top: 16px;
+.help-section-title {
+    margin-top: 18px;
+    margin-bottom: 8px;
     font-size: 15px;
     color: #ffffff;
 }
@@ -66,16 +98,34 @@
 .help-arg-item {
     display: flex;
     align-items: center;
+    gap: 10px;
     margin-top: 8px;
     padding: 6px 10px;
     border-radius: 4px;
     background-color: rgba(0, 0, 0, 0.25);
 }
 
+.arg-tag {
+    font-size: 11px;
+    padding: 1px 6px;
+    border-radius: 3px;
+}
+
+.tag-required {
+    color: #f0a050;
+    background-color: rgba(240, 160, 80, 0.15);
+    border: 1px solid rgba(240, 160, 80, 0.4);
+}
+
+.tag-optional {
+    color: rgba(255, 255, 255, 0.55);
+    background-color: rgba(255, 255, 255, 0.08);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+}
+
 .help-arg-name {
     font-size: 14px;
     color: #a5d96a;
-    margin-right: 12px;
 }
 
 .help-arg-desc {
@@ -86,6 +136,7 @@
 .help-sub-item {
     display: flex;
     align-items: center;
+    gap: 12px;
     margin-top: 8px;
     padding: 6px 10px;
     border-radius: 4px;
@@ -95,10 +146,32 @@
 .help-sub-name {
     font-size: 14px;
     color: #c9e8ac;
-    margin-right: 12px;
 }
 
 .help-sub-desc {
     font-size: 13px;
     color: rgba(255, 255, 255, 0.65);
+}
+
+/* 子命令参数行（跟随所在层级容器整体缩进） */
+.help-sub-arg {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 3px 10px 3px 24px;
+}
+
+.sub-arg-name {
+    font-size: 12px;
+    color: #c9e8ac;
+}
+
+.sub-arg-text {
+    font-size: 11px;
+    color: rgba(255, 255, 255, 0.4);
+}
+
+.sub-arg-notice {
+    font-size: 12px;
+    color: rgba(255, 255, 255, 0.55);
 }

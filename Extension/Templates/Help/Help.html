@@ -8,26 +8,43 @@
 <div class="title-bar"></div>
 {% if detail %}
 <div class="help-detail-card">
-    <div class="help-detail-name">{{ detail.name }}</div>
+    <div class="detail-name-row">
+        <span class="help-detail-name">{{ detail.name }}</span>
+        {% for alias in detail.aliases %}
+        <span class="detail-alias">{{ alias }}</span>
+        {% endfor %}
+    </div>
     <div class="help-detail-usage">{{ detail.usage }}</div>
     {% if detail.description %}
     <div class="help-detail-desc">{{ detail.description }}</div>
     {% endif %}
     {% if detail.args %}
-    <div class="help-args-title">参数说明</div>
+    <div class="help-section-title">参数说明</div>
     {% for arg in detail.args %}
     <div class="help-arg-item">
         <span class="help-arg-name">{{ arg.name }}</span>
+        <span class="arg-tag {{ 'tag-required' if arg.required else 'tag-optional' }}">{{ arg.required_text }}</span>
+        {% if arg.notice %}
         <span class="help-arg-desc">{{ arg.notice }}</span>
+        {% endif %}
     </div>
     {% endfor %}
     {% endif %}
     {% if detail.subcommands %}
-    <div class="help-args-title">子命令</div>
+    <div class="help-section-title">子命令</div>
     {% for sub in detail.subcommands %}
-    <div class="help-sub-item">
-        <span class="help-sub-name">{{ sub.usage }}</span>
-        <span class="help-sub-desc">{{ sub.description }}</span>
+    <div class="help-depth-{{ sub.depth }}">
+        <div class="help-sub-item">
+            <span class="help-sub-name">{{ sub.usage }}</span>
+            <span class="help-sub-desc">{{ sub.description }}</span>
+        </div>
+        {% for arg in sub.args %}
+        <div class="help-sub-arg">
+            <span class="sub-arg-name">{{ '<' if arg.required else '[' }}{{ arg.name }}{{ '>' if arg.required else ']' }}</span>
+            <span class="sub-arg-text">{{ arg.required_text }}</span>
+            <span class="sub-arg-notice">{{ arg.notice }}</span>
+        </div>
+        {% endfor %}
     </div>
     {% endfor %}
     {% endif %}
@@ -39,7 +56,10 @@
     <div class="help-cmd-desc">{{ cmd.description }}</div>
     {% if cmd.subcommands %}
     {% for sub in cmd.subcommands %}
-    <div class="help-cmd-sub">{{ sub }}</div>
+    <div class="help-cmd-sub help-depth-{{ sub.depth }}">
+        <span class="help-sub-name">{{ sub.usage }}</span>
+        <span class="help-sub-desc">{{ sub.description }}</span>
+    </div>
     {% endfor %}
     {% endif %}
 </div>

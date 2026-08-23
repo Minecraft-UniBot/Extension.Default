@@ -18,20 +18,30 @@
     <div class="divider"></div>
     <div class="players">
         {% if real_players or fake_players %}
+        {% set entries = [] %}
         {% for player in real_players %}
-        <div class="player">
-            {% if avatars.get(player) %}
-            <img src="{{ avatars[player] }}"/>
-            {% else %}
-            <span class="head"></span>
-            {% endif %}
-            <span class="name">{{ player }}</span>
-        </div>
+        {% set _ = entries.append({'name': player, 'bot': False, 'avatar': avatars.get(player)}) %}
         {% endfor %}
         {% for player in fake_players %}
-        <div class="player bot">
-            <span class="head head-bot"></span>
-            <span class="name">{{ player }}</span>
+        {% set _ = entries.append({'name': player, 'bot': True, 'avatar': None}) %}
+        {% endfor %}
+        {% for row in entries|batch(2) %}
+        <div class="players-row">
+            {% for entry in row %}
+            <div class="player{{ ' bot' if entry.bot else '' }}">
+                {% if entry.avatar %}
+                <img src="{{ entry.avatar }}"/>
+                {% elif entry.bot %}
+                <span class="head head-bot"></span>
+                {% else %}
+                <span class="head"></span>
+                {% endif %}
+                <span class="name">{{ entry.name }}</span>
+            </div>
+            {% endfor %}
+            {% if row|length == 1 %}
+            <div class="player-spacer"></div>
+            {% endif %}
         </div>
         {% endfor %}
         {% else %}

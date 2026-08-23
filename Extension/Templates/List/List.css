@@ -46,17 +46,22 @@
 }
 
 /* ===== 玩家卡片 ===== */
+/* 行式双列布局：不依赖 flex-wrap，html2pic 与浏览器渲染一致 */
 .players {
+    margin-top: 4px;
+}
+
+.players-row {
     display: flex;
-    flex-wrap: wrap;
+    align-items: center;
     gap: 12px;
-    margin-top: 16px;
+    margin-top: 12px;
 }
 
 .player {
     display: flex;
     align-items: center;
-    width: 232px;
+    flex-grow: 1;
     padding: 9px 12px;
     border-radius: 5px;
     background-color: rgba(0, 0, 0, 0.34);
@@ -64,6 +69,10 @@
     font-size: 15px;
     font-weight: bold;
     color: #ececec;
+}
+
+.player-spacer {
+    flex-grow: 1;
 }
 
 .head {
@@ -96,7 +105,6 @@ img {
 }
 
 .empty {
-    width: 100%;
     justify-content: center;
     padding: 18px 12px;
     font-weight: normal;
