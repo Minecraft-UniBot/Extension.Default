@@ -4,13 +4,13 @@ schema_version = 1
 [extension]
 id = "Default"
 name = "默认模板 & 资源"
-version = "1.0.2"
+version = "1.0.3"
 author = "UniBot"
 description = "默认内置指令的图片模板与资源包。"
 types = ["template", "resources"]
 
 [compatibility]
-unibot = ">= 1.0.3"
+unibot = ">= 2.0.0rc0"
 
 [dependencies]
 extensions = []
@@ -21,6 +21,7 @@ root = "Resources"
 
 [template]
 entry = "Templates"
+support_renders = ["*"]
 
 [template.config_schema.primary_color]
 type = "color"
